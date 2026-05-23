@@ -7,12 +7,25 @@ const MyBids = () => {
     const { user } = useContext(AuthContext)
     const [myBids, setMyBids] = useState([]);
 
+    console.log("token", user.accessToken);
+
     //useEffect to fetch data
     useEffect(() => {
-        fetch(`http://localhost:3000/bids/?buyer_email=${user?.email}`)
-            .then(res => res.json())
-            .then(data => setMyBids(data));
-    }, [user?.email])
+        if (user?.email) {
+            fetch(`http://localhost:3000/bids/?buyer_email=${user.email}`, {
+                headers: {
+                    authorization:`Bearer ${user.accessToken}`
+                }
+            }
+            )
+                .then(res => res.json())
+                .then(data => {
+                    setMyBids(data)
+                    console.log(data)
+                });
+        }
+
+    }, [user?.email,user?.accessToken])
 
 
     const handleDelete = (_id) => {
@@ -42,7 +55,7 @@ const MyBids = () => {
                             Swal.fire({
                                 title: "Bid was deleted !",
                                 icon: "success",
-                                timer:1500
+                                timer: 1500
                             });
                             const remainingBids = myBids.filter(myBid => myBid._id !== _id)
                             setMyBids(remainingBids);

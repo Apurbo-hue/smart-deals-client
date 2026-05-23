@@ -15,7 +15,7 @@ const ProductsDetails = () => {
         fetch(`http://localhost:3000/products/bids/${product._id}`)
             .then(res => res.json())
             .then(data => {
-                console.log(data)
+                // console.log(data)
                 setProductBids(data)
             });
     }, [product._id])

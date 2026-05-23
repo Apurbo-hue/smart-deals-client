@@ -5,30 +5,26 @@ import { AuthContext } from '../../Contexts/AuthContext';
 const Nabvar = () => {
 
     const { user, signOutUser } = use(AuthContext)
-    
+
     //handle sign out
     const handleSignOut = () => {
         signOutUser()
             .then(() => {
-            console.log("Sign out successful")
+                console.log("Sign out successful")
             })
             .catch((error) => {
-            console.log(error)
-        })
+                console.log(error)
+            })
     }
 
     const links =
         <>
             <li><NavLink to="/">Home</NavLink></li>
-            <li> <NavLink to="/allProducts">All Products</NavLink></li>     
-            <li> <NavLink to="/register">Register</NavLink></li>  
-                             <li> <NavLink to="/myProducts">My Products</NavLink></li>                   
-                 <li> <NavLink to="/myBids">My Bids</NavLink></li>  
-            {
-                user && <>
-                 
-                </>
-            }
+            <li> <NavLink to="/allProducts">All Products</NavLink></li>
+            <li> <NavLink to="/register">Register</NavLink></li>
+            <li> <NavLink to="/myProducts">My Products</NavLink></li>
+            <li> <NavLink to="/myBids">My Bids</NavLink></li>
+
         </>
     return (
         <div className="navbar bg-base-100 shadow-sm mb-5">
@@ -52,8 +48,8 @@ const Nabvar = () => {
             </div>
             <div className="navbar-end">
 
-                { user ?  <h1 onClick={handleSignOut} className='btn bg-red-gradient'>Sign Out</h1> : <NavLink to="/signIn" className='btn bg-primary-gradient'>Sign In</NavLink> }
-                
+                {user ? <h1 onClick={handleSignOut} className='btn bg-red-gradient'>Sign Out</h1> : <NavLink to="/signIn" className='btn bg-primary-gradient'>Sign In</NavLink>}
+
             </div>
         </div>
     );
