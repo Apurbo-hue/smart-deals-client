@@ -11,21 +11,34 @@ const MyBids = () => {
 
     //useEffect to fetch data
     useEffect(() => {
-        if (user?.email) {
-            fetch(`http://localhost:3000/bids/?buyer_email=${user.email}`, {
-                headers: {
-                    authorization:`Bearer ${user.accessToken}`
-                }
+        fetch(`http://localhost:3000/bids/?email=${user?.email}`, {
+            headers: {
+                authorization:`Bearer ${localStorage.getItem('token')}`
             }
-            )
-                .then(res => res.json())
-                .then(data => {
-                    setMyBids(data)
-                    console.log(data)
-                });
         }
+        )
+            .then(res => res.json())
+            .then(data => {
+                setMyBids(data)
+            });
+    },[user?.email])
 
-    }, [user?.email,user?.accessToken])
+    // useEffect(() => {
+    //     if (user?.email) {
+    //         fetch(`http://localhost:3000/bids/?buyer_email=${user.email}`, {
+    //             headers: {
+    //                 authorization:`Bearer ${user.accessToken}`
+    //             }
+    //         }
+    //         )
+    //             .then(res => res.json())
+    //             .then(data => {
+    //                 setMyBids(data)
+    //                 console.log(data)
+    //             });
+    //     }
+
+    // }, [user?.email,user?.accessToken])
 
 
     const handleDelete = (_id) => {

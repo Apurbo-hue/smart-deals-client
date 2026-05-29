@@ -3,7 +3,7 @@ import { AuthContext } from './AuthContext';
 import { auth } from '../Firebase/Firebase.config';
 import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
 
-const AuthProvider = ({ children }) => {  
+const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
     const [user, setUser] = useState(null);
 
@@ -35,6 +35,24 @@ const AuthProvider = ({ children }) => {
     //check current user
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+
+            if (currentUser) {
+                const loggedUser = { email: currentUser.email }
+                fetch("http://localhost:3000/getToken", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(loggedUser)
+                }
+                )
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log("after getting the token", data)
+                        localStorage.setItem("token", data.token)
+                    }
+                    );
+            }
             setUser(currentUser);
             setLoading(false)
         })
@@ -42,11 +60,11 @@ const AuthProvider = ({ children }) => {
             unsubscribe();
         }
     }, [])
-    
+
     const authData = {
-          createUser,signInUser,signInWithGoogle,loading,user,signOutUser
+        createUser, signInUser, signInWithGoogle, loading, user, signOutUser
     }
-    
+
     return (
 
         <AuthContext value={authData}>

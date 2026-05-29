@@ -1,10 +1,14 @@
 import React, { use } from 'react';
 import { AuthContext } from '../../Contexts/AuthContext';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 
 
 const Register = () => {
     document.title = "Smart deals - register";
+    const navigate = useNavigate();
+    const location = useLocation();
+    const from = location.state?.from?.pathname || "/";
+
 
     const { createUser,signInWithGoogle } = use(AuthContext);
 
@@ -25,6 +29,7 @@ const Register = () => {
         signInWithGoogle()
             .then((result) => {
                 console.log(result);
+                 navigate(from, { replace: true });
             })
             .catch((error) => {
                 console.log(error);
