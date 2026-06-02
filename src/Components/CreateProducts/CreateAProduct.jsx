@@ -27,8 +27,24 @@ const CreateAProduct = () => {
             seller_contact
          }
         console.log(newProduct);
-        axios.post("http://localhost:3000/products", newProduct)
-            .then(data => {
+
+        // create product using the nomal axios
+        // axios.post("http://localhost:3000/products", newProduct)
+        //     .then(data => {
+        //         if (data.data.insertedId) {
+        //             console.log(data)
+        //             Swal.fire({
+        //                 icon: "success",
+        //                 title: "Your product has been submitted",
+        //                 showConfirmButton: false,
+        //                 timer: 1500
+        //             });
+        //         }
+        //     });
+
+        //crete product using the axios instance
+        axiosInstance.post("/products", newProduct)
+        .then(data => {
                 if (data.data.insertedId) {
                     console.log(data)
                     Swal.fire({
@@ -38,9 +54,7 @@ const CreateAProduct = () => {
                         timer: 1500
                     });
                 }
-            });
-
-
+            })
     }
     return (
         <div className='w-8/9 md:w-1/4 mx-auto'>
