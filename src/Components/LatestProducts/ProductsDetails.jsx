@@ -3,26 +3,43 @@ import { useLoaderData, useNavigate } from 'react-router';
 import { AuthContext } from '../../Contexts/AuthContext';
 import Swal from 'sweetalert2';
 import { FaArrowLeft } from 'react-icons/fa';
+import axios from 'axios';
 
 
 const ProductsDetails = () => {
     const product = useLoaderData();
+
     const { user } = useContext(AuthContext);
     const [productBids, setProductBids] = useState([])
     const navigate = useNavigate();
 
+    // useEffect(() => {
+    //     fetch(`http://localhost:3000/products/bids/${product._id}`, {
+    //         headers: {
+    //             authorization:`Bearer ${user.accessToken}`
+    //         }
+    //     })
+    //         .then(res => res.json())
+    //         .then(data => {
+    //             // console.log(data)
+    //             setProductBids(data)
+    //         });
+    // }, [product._id,user.accessToken])
+
+
+    //loading the data of the using the axios 
     useEffect(() => {
-        fetch(`http://localhost:3000/products/bids/${product._id}`, {
+        axios.get(`http://localhost:3000/products/bids/${product._id}`, {
             headers: {
-                authorization:`Bearer ${user.accessToken}`
+                Authorization: `Bearer ${user.accessToken}`
             }
         })
-            .then(res => res.json())
             .then(data => {
-                // console.log(data)
-                setProductBids(data)
-            });
-    }, [product._id])
+                console.log("After the data using the axios ", data.data)
+                setProductBids(data.data)
+            })
+    }, [product._id, user.accessToken])
+
 
     const modalRef = useRef(null);
     const handleBidModal = () => {
@@ -42,7 +59,7 @@ const ProductsDetails = () => {
             buyer_name: name,
             buyer_email: email,
             buyer_image: user?.photoURL,
-            buyer_location:location,
+            buyer_location: location,
             bid_price: bid,
             status: 'pending'
         }
@@ -73,7 +90,7 @@ const ProductsDetails = () => {
                     //add the new bid
                     newBid._id = data.insertedId
                     const uiNewBid = [...productBids, newBid];
-                    uiNewBid.sort((a,b)=>{return b.bid_price-a.bid_price})
+                    uiNewBid.sort((a, b) => { return b.bid_price - a.bid_price })
                     setProductBids(uiNewBid)
 
                 }
@@ -178,9 +195,9 @@ const ProductsDetails = () => {
 
                                 <label className="label">Email</label>
                                 <input type="email" className="input w-full" name='email' placeholder="Email" defaultValue={user?.email} readOnly />
-                                
+
                                 <label className="label">Location</label>
-                                <input type="text" className="input w-full" name='location' placeholder="Location"  />
+                                <input type="text" className="input w-full" name='location' placeholder="Location" />
 
                                 <label className="label">Place your bid</label>
                                 <input type="text" className="input w-full" name='bid' placeholder="Enter your bid" />
@@ -218,13 +235,13 @@ const ProductsDetails = () => {
                             <th>Actions</th>
                         </tr>
                     </thead>
-                    {productBids.map((productBid,index) => (
+                    {productBids.map((productBid, index) => (
                         <tbody>
                             {/* row 1 */}
                             <tr>
                                 <th>
                                     <label>
-                                       {index+1}
+                                        {index + 1}
                                     </label>
                                 </th>
                                 <td>

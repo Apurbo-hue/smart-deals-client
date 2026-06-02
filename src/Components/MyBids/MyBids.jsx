@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../../Contexts/AuthContext';
 import Swal from 'sweetalert2';
+import axios from 'axios';
 
 const MyBids = () => {
 
@@ -9,36 +10,36 @@ const MyBids = () => {
 
     console.log("token", user.accessToken);
 
-    //useEffect to fetch data
-    useEffect(() => {
-        fetch(`http://localhost:3000/bids/?email=${user?.email}`, {
-            headers: {
-                authorization:`Bearer ${localStorage.getItem('token')}`
-            }
-        }
-        )
-            .then(res => res.json())
-            .then(data => {
-                setMyBids(data)
-            });
-    },[user?.email])
-
+    //useEffect to fetch data by the email using the locastorage
     // useEffect(() => {
-    //     if (user?.email) {
-    //         fetch(`http://localhost:3000/bids/?buyer_email=${user.email}`, {
-    //             headers: {
-    //                 authorization:`Bearer ${user.accessToken}`
-    //             }
+    //     fetch(`http://localhost:3000/bids/?email=${user?.email}`, {
+    //         headers: {
+    //             authorization:`Bearer ${localStorage.getItem('token')}`
     //         }
-    //         )
-    //             .then(res => res.json())
-    //             .then(data => {
-    //                 setMyBids(data)
-    //                 console.log(data)
-    //             });
     //     }
+    //     )
+    //         .then(res => res.json())
+    //         .then(data => {
+    //             setMyBids(data)
+    //         });
+    // },[user?.email])
 
-    // }, [user?.email,user?.accessToken])
+    useEffect(() => {
+        if (user?.email) {
+            fetch(`http://localhost:3000/bids/?buyer_email=${user.email}`, {
+                headers: {
+                    authorization:`Bearer ${user.accessToken}`
+                }
+            }
+            )
+                .then(res => res.json())
+                .then(data => {
+                    setMyBids(data)
+                    console.log(data)
+                });
+        }
+
+    }, [user?.email,user?.accessToken])
 
 
     const handleDelete = (_id) => {

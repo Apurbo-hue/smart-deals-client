@@ -12,6 +12,7 @@ import SignIn from './Components/SignIn/SignIn'
 import PrivateRouter from './Contexts/PrivateRouter'
 import MyBids from './Components/MyBids/MyBids'
 import ProductsDetails from './Components/LatestProducts/ProductsDetails'
+import CreateAProduct from './Components/CreateProducts/CreateAProduct'
 
 const router = createBrowserRouter([
   {
@@ -26,6 +27,9 @@ const router = createBrowserRouter([
       },
       {
         path:"myProducts",element:<PrivateRouter><MyProducts></MyProducts></PrivateRouter>
+      },
+      {
+        path: "createAProduct", element: <PrivateRouter><CreateAProduct></CreateAProduct></PrivateRouter>
       },
       {
         path:"myBids",element:<PrivateRouter><MyBids></MyBids></PrivateRouter>

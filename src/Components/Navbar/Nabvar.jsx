@@ -22,8 +22,10 @@ const Nabvar = () => {
             <li><NavLink to="/">Home</NavLink></li>
             <li> <NavLink to="/allProducts">All Products</NavLink></li>
             {
-            user?null:    <li> <NavLink to="/register">Register</NavLink></li>
-            
+                user?null:<li> <NavLink to="/register">Register</NavLink></li>           
+            }
+            {
+                user?<li><NavLink to="/createAProduct">Create Product</NavLink></li>:null
             }
             <li> <NavLink to="/myProducts">My Products</NavLink></li>
             <li> <NavLink to="/myBids">My Bids</NavLink></li>

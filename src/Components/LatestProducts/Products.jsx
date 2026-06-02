@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 
 const Products = ({ products }) => {
     const { _id, title, image, description, price_min, price_max } = products
-  
+
     // console.log(title)
     return (
         <div className="card bg-base-100 w-96 shadow-sm border pt-2">
