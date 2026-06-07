@@ -2,12 +2,13 @@ import axios from 'axios';
 import React from 'react';
 import Swal from 'sweetalert2';
 import useAuth from '../../hooks/useAuth';
-import useAxios from '../../hooks/useAxios';
+// import useAxios from '../../hooks/useAxios';
+import useAxiosSecure from '../../hooks/useAxiosSecure';
 
 const CreateAProduct = () => {
 
     const { user } = useAuth();
-    const  axiosInstance  = useAxios();
+    const  instance  = useAxiosSecure();
 
     const handleCreateProduct = (e) => {
         e.preventDefault();
@@ -43,10 +44,10 @@ const CreateAProduct = () => {
         //     });
 
         //crete product using the axios instance
-        axiosInstance.post("/products", newProduct)
+        instance.post("/products", newProduct)
         .then(data => {
                 if (data.data.insertedId) {
-                    console.log(data)
+                    console.log(data.data)
                     Swal.fire({
                         icon: "success",
                         title: "Your product has been submitted",

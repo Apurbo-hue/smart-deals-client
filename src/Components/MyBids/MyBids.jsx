@@ -2,13 +2,17 @@ import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../../Contexts/AuthContext';
 import Swal from 'sweetalert2';
 import axios from 'axios';
+import useAxiosSecure from '../../hooks/useAxiosSecure';
 
 const MyBids = () => {
 
     const { user } = useContext(AuthContext)
     const [myBids, setMyBids] = useState([]);
+    const axiosSecure = useAxiosSecure();
 
-    console.log("token", user.accessToken);
+    // console.log(user.email);
+
+    // console.log("token", user.accessToken);
 
     //useEffect to fetch data by the email using the locastorage
     // useEffect(() => {
@@ -25,21 +29,28 @@ const MyBids = () => {
     // },[user?.email])
 
     useEffect(() => {
-        if (user?.email) {
-            fetch(`http://localhost:3000/bids/?buyer_email=${user.email}`, {
-                headers: {
-                    authorization:`Bearer ${user.accessToken}`
-                }
-            }
-            )
-                .then(res => res.json())
-                .then(data => {
-                    setMyBids(data)
-                    console.log(data)
-                });
-        }
 
-    }, [user?.email,user?.accessToken])
+        axiosSecure.get(`bids/?buyer_email=${user?.email}`)
+            .then(data => {
+                // console.log(data)
+               setMyBids(data.data)
+            })
+        
+        // if (user?.email) {
+        //     fetch(`http://localhost:3000/bids/?buyer_email=${user?.email}`, {
+        //         headers: {
+        //             authorization:`Bearer ${user.accessToken}`
+        //         }
+        //     }
+        //     )
+        //         .then(res => res.json())
+        //         .then(data => {
+        //             setMyBids(data)
+        //             console.log(data)
+        //         });
+        // }
+
+    }, [user?.email,user?.accessToken,axiosSecure])
 
 
     const handleDelete = (_id) => {
@@ -55,17 +66,14 @@ const MyBids = () => {
             cancelButtonColor: "#d33",
             confirmButtonText: "Yes, delete it!"
         }).then((result) => {
+
             if (result.isConfirmed) {
 
-                //delete operation by id
-                fetch(`http://localhost:3000/bids/${_id}`, {
-                    method: "DELETE"
-                })
-                    .then(res => res.json())
+                //delete operation using the axios
+                axiosSecure.delete(`/bids/${_id}`)
                     .then(data => {
-                        if (data.deletedCount) {
-
-                            //show delete success operation
+                        if (data.data.deletedCount) {
+                        //show delete success operation
                             Swal.fire({
                                 title: "Bid was deleted !",
                                 icon: "success",
@@ -74,7 +82,27 @@ const MyBids = () => {
                             const remainingBids = myBids.filter(myBid => myBid._id !== _id)
                             setMyBids(remainingBids);
                         }
-                    })
+                })
+
+                //delete operation by id using the normal fetch
+
+                // fetch(`http://localhost:3000/bids/${_id}`, {
+                //     method: "DELETE"
+                // })
+                //     .then(res => res.json())
+                //     .then(data => {
+                //         if (data.deletedCount) {
+
+                //             //show delete success operation
+                //             Swal.fire({
+                //                 title: "Bid was deleted !",
+                //                 icon: "success",
+                //                 timer: 1500
+                //             });
+                //             const remainingBids = myBids.filter(myBid => myBid._id !== _id)
+                //             setMyBids(remainingBids);
+                //         }
+                //     })
             }
         });
     }
@@ -101,7 +129,7 @@ const MyBids = () => {
                     </thead>
                     {myBids.map((myBid, index) => (
                         <tbody>
-                            {/* row 1 */}
+                            {/* row  */}
                             <tr>
                                 <th>
                                     <label>
